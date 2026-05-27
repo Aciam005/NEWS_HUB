@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Cautari salvate</h1>
+    
+    {% if searches %}
+        {% for search in searches %}
+            <div class="card">
+                <h3>Cautare: "{{ search.search_term }}"</h3>
+                <form action="{{ url_for('delete_search', search_id=search.id) }}" method="POST" style="display: inline; max-width: none;">
+                    <button type="submit" class="action-button danger-button">Sterge</button>
+                </form>
+                <a href="{{ url_for('home', q=search.search_term) }}" class="action-button">Vezi rezultate</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Nu exista cautari salvate.</p>
+    {% endif %}
+{% endblock %}

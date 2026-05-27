@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Inregistrare</h1>
+    <form method="POST">
+        <label for="username">Nume utilizator</label>
+        <input type="text" id="username" name="username" required>
+        
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+        
+        <label for="password">Parola</label>
+        <input type="password" id="password" name="password" required>
+        
+        <button type="submit" class="action-button">Creeaza cont</button>
+    </form>
+    <p>Ai deja cont? <a href="{{ url_for('login') }}">Logheaza-te</a></p>
+{% endblock %}

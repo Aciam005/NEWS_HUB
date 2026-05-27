@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div class="card">
+        <h1>{{ article.title }}</h1>
+        <p>Data: {{ article.pub_date.strftime('%Y-%m-%d %H:%M') }}</p>
+        <hr>
+        <div>
+            {{ article.content | safe }}
+        </div>
+        <br>
+        <a href="{{ article.link }}" target="_blank" class="action-button">Citeste pe site-ul original</a>
+        
+        {% if current_user.is_authenticated %}
+            <form action="{{ url_for('toggle_favorite', article_id=article.id) }}" method="POST" style="margin-top: 20px; display: inline; max-width: none;">
+                {% if article in current_user.favorites %}
+                    <button type="submit" class="action-button danger-button">Sterge din favorite</button>
+                {% else %}
+                    <button type="submit" class="action-button">Adauga la favorite</button>
+                {% endif %}
+            </form>
+        {% endif %}
+    </div>
+    <a href="{{ url_for('home') }}" class="action-button">Inapoi la lista</a>
+{% endblock %}
